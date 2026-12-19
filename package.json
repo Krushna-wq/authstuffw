@@ -6,7 +6,11 @@
   "scripts": {
     "start": "node dist/index.js",
     "build": "tsc -p .",
-    "dev": "tsc-watch --onSuccess \"node dist/index.js\""
+    "dev": "tsc-watch --onSuccess \"node dist/index.js\"",
+    "studio": "drizzle-kit studio",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+
   },
   "keywords": [],
   "author": "",
@@ -23,9 +27,15 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
-    "tsc-watch": "^7.2.1"
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "tsc-watch": "^7.2.1",
+    "tsx": "^4.23.16"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   }
 }

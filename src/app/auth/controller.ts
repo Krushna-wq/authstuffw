@@ -5,6 +5,7 @@ import { signinPayloadModel, signupPayloadModel } from "./models.js";
 import { eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { userTable } from "../../db/schema.js";
+import { generateUserToken } from "./token.js";
 
 class AuthenticationController {
     public async handleSignup(req: Request, res: Response) {
@@ -77,9 +78,11 @@ class AuthenticationController {
 
         if(userSelect.password !== hash) return res.status(400).json({ message: `email or password is incorrect`})
             
-            // TODO: create a token
+         const token = generateUserToken({id: userSelect.id})
+         return res.json({message: `signin Success`, data: {token}})
 
-            return res.json({message: `signin Success`, data: {token: 1}})
+                    
+
 
 
     }

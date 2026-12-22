@@ -1,9 +1,11 @@
 import express, { type Express } from "express";
 import { authRouter } from "./auth/routes.js";
+import { authenticationMiddleware } from "./middleware/middleware.js";
 
 const app: Express = express();
 
 app.use(express.json());
+app.use(authenticationMiddleware())
 
 app.get("/", async (req, res) => {
     try {

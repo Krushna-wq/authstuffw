@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-import { configDotenv } from "dotenv";
+// import { configDotenv } from "dotenv";
 
-interface UserTokenPayload{
+export interface UserTokenPayload{
     id: string,
 
 }

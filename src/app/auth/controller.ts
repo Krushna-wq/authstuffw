@@ -5,7 +5,8 @@ import { signinPayloadModel, signupPayloadModel } from "./models.js";
 import { eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { userTable } from "../../db/schema.js";
-import { generateUserToken } from "./token.js";
+import { generateUserToken, UserTokenPayload } from "./token.js";
+import { email } from "zod";
 
 class AuthenticationController {
     public async handleSignup(req: Request, res: Response) {
@@ -85,6 +86,17 @@ class AuthenticationController {
 
 
 
+    }
+    public async handleProfile(req: Request, res: Response){
+        //@ts-ignore
+        const { id } = req.user! as UserTokenPayload
+
+       const [userResult] = await db.select().from(userTable).where(eq(userTable.id, id))
+       return res.json({
+        firstNamme: userResult?.firstName,
+        lastName: userResult?.lastName,
+        email: userResult?.email,
+       })
     }
 }
 
